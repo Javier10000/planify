@@ -1,1 +1,17 @@
-<p>home works!</p>
+<ng-container *ngFor="let task of tasks">
+    <ng-container *ngIf="task.status=='pending'">
+       {{task.title}}
+            <ng-container [ngSwitch] = "task.status">
+                <span *ngSwitchCase="'in-progress'">en progreso</span>
+                <span *ngSwitchCase="'pending'">pendiente</span>
+                <span *ngSwitchCase="'completed'">completada</span>
+            </ng-container>
+    </ng-container>
+</ng-container>
+<ng-template #noTasks>
+  <p>No existen tareas.</p>
+</ng-template>
+
+<ng-container *ngIf="tasks.length > 0; else noTasks">
+  <table>...</table>
+</ng-container>

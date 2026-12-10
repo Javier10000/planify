@@ -13,6 +13,7 @@ export class HomeComponent {
   obtenerNombre(){
     return "esto es el home de javier"
   }
+
   tasks:Task[] = [
   {
     id: 'task-001',

@@ -1,17 +1,53 @@
-<ng-container *ngFor="let task of tasks">
-    <ng-container *ngIf="task.status=='pending'">
-       {{task.title}}
-            <ng-container [ngSwitch] = "task.status">
-                <span *ngSwitchCase="'in-progress'">en progreso</span>
-                <span *ngSwitchCase="'pending'">pendiente</span>
-                <span *ngSwitchCase="'completed'">completada</span>
-            </ng-container>
-    </ng-container>
-</ng-container>
-<ng-template #noTasks>
-  <p>No existen tareas.</p>
-</ng-template>
+<!--
+<ng-container *ngIf="tasks.length > 0 ; else noTasks">
+  <ng-container *ngFor="let task of tasks">
+    <ul>
+<li>{{task.title}}</li>
 
-<ng-container *ngIf="tasks.length > 0; else noTasks">
-  <table>...</table>
+    </ul>
+    
+  </ng-container>
 </ng-container>
+
+<ng-template #noTasks>
+  <p>no hay tareas</p>
+</ng-template>
+-->
+<!-- directiva 
+
+@if(tasks.length > 0){
+  <ul>
+    @for(task of tasks; track task.id){
+      <li>{{task.title}}  Estado:
+      @switch(task.status){
+        @case('in-progress'){
+            <span>- en progreso</span>
+        }
+         @case('pending'){
+          <span>- pendiente </span>
+        }
+         @default{
+          <span class="text-success">  completada</span>
+        }
+      }
+      </li>
+    }
+  </ul>
+}@else{
+  <p>no hay tareas</p>
+}
+-->
+@if(tasks.length > 0){
+<ul>
+  @for(task of tasks; track task.id){
+  <li>{{task.title}} | Estado:
+    <p class="badge" [ngClass]=
+    "{'bg-success':task.status == 'completed',
+    'bg-danger':task.status == 'pending',
+    'bg-primary':task.status == 'in-progress'}">
+      {{task.status}}
+    </p>
+  </li>
+  }
+</ul>
+}

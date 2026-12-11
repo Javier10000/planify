@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { Task } from '../../../models/Task';
 import { CommonModule } from '@angular/common';
-<<<<<<< HEAD
-=======
 
->>>>>>> 064621e21604c0861d47ac75888b373ee92728ac
+
+
 @Component({
   selector: 'app-tasklist',
   imports: [CommonModule],
@@ -12,11 +11,9 @@ import { CommonModule } from '@angular/common';
   styleUrl: './tasklist.component.css'
 })
 export class TasklistComponent {
-<<<<<<< HEAD
- tasks:Task[] = [
-=======
+
   tasks:Task[] = [
->>>>>>> 064621e21604c0861d47ac75888b373ee92728ac
+
   {
     id: 'task-001',
     title: 'Preparar presentación de Angular',
@@ -63,8 +60,8 @@ export class TasklistComponent {
     dueAt: '2026-04-12T20:00:00'
   }
   ];
-<<<<<<< HEAD
-=======
 
->>>>>>> 064621e21604c0861d47ac75888b373ee92728ac
+
+
+
 }

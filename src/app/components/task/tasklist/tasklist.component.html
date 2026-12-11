@@ -1,1 +1,89 @@
-<p>tasklist works!</p>
+<div class="container">
+  @if (tasks.length > 0) {
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th scope="col">TITLE</th>
+        <th scope="col">DESCRIPTION</th>
+        <th scope="col">PRIORITY</th>
+        <th scope="col">STATUS</th>
+        <th scope="col">FECHA EXPIRACION</th>
+        <th scope="col">Accion</th>
+       
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+
+      @for (task of tasks; track task.id) {
+
+      <tr
+        [ngStyle]="{'text-decoration': task.status === 'completed' ? 'line-through' : 'inherit', 'opacity': task.status === 'completed' ? '0.6' : 'inherit'}">
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+
+        <td>
+          <span class="badge" [ngClass]="{'bg-info':task.priority == 'low',
+          'bg-danger':task.priority == 'high',
+          'bg-warning text dark':task.priority == 'medium'}">
+            {{task.priority}}
+            @switch(task.priority){
+            @case('low'){
+
+            <i class="bi-arrow-up-circle-fill"></i>
+            }
+            @case('medium'){
+            <i class="bi-arrow-up-circle-fill"></i>
+            <i class="bi-arrow-down-circle-fill"></i>
+            }
+            @default{
+            <i class="bi-arrow-down-circle-fill"></i>
+            }
+            }
+
+          </span>
+        </td>
+
+        <td>
+
+          <span class="badge" [ngClass]="{'text-success fw-bold':task.status == 'completed',
+          'text-danger fw-bold':task.status == 'pending',
+          'text-primary fw-bold':task.status == 'in-progress'}">
+            @switch(task.status){
+            @case('in-progress'){
+            <i class="bi-check-lg"></i>
+            }
+            @case('pending'){
+            <i class="bi-play-fill"></i>
+            }
+            @default{
+            <i class="bi-arrow-return-right"></i>
+            }
+            }
+
+            {{task.status}}
+          </span>
+        </td>
+
+        <td [ngStyle]="{'background-color': task.priority === 'high' ? 'red' : 'inherit'}">
+          {{task.dueAt}}
+        </td>
+        <td>
+          <i class="bi-pencil-square"></i>
+          <i class="bi-trash"></i>
+        </td>
+      </tr>
+      
+        
+      
+      }
+
+    </tbody>
+  </table>
+  } @else {
+  <div class="alert alert-info">
+    No hay tareas disponibles
+  </div>
+  }
+
+</div>

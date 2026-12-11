@@ -42,12 +42,7 @@ repaso viernes 4 de diciembre
 <ul>
   @for(task of tasks; track task.id){
   <li>{{task.title}} | Estado:
-    <p class="badge" [ngClass]=
-    "{'bg-success':task.status == 'completed',
-    'bg-danger':task.status == 'pending',
-    'bg-primary':task.status == 'in-progress'}">
-      {{task.status}}
-    </p>
+    
   </li>
   }
 </ul>

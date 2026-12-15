@@ -13,8 +13,8 @@ import { CommonModule } from '@angular/common';
 export class TasklistComponent {
 
   tasks:Task[] = [
-
-  {
+/**
+ * {
     id: 'task-001',
     title: 'Preparar presentación de Angular',
     description: 'Crear diapositivas sobre componentes, servicios y rutas.',
@@ -59,6 +59,8 @@ export class TasklistComponent {
     createdAt: '2026-04-05T08:45:00',
     dueAt: '2026-04-12T20:00:00'
   }
+ */
+  
   ];
 
 

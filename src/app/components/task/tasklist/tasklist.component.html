@@ -69,7 +69,8 @@
           </span>
         </td>
         <td [ngStyle]="{'background-color': task.priority === 'high' ? 'red' : 'inherit'}">
-          {{task.dueAt}}
+          {{task.dueAt | date:'dd/MM/yyyy HH:mm'}}
+
         </td>
         <td>
           <i class="bi-pencil-square"></i>
